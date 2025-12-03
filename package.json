@@ -1,0 +1,63 @@
+{
+  "name": "quickfix-search",
+  "displayName": "Quick Fix Search",
+  "description": "Add search functionality to VS Code's Quick Fix menu to filter code actions",
+  "version": "1.0.0",
+  "publisher": "MuhammadAllam",
+  "author": {
+    "name": "Muhammad Allam"
+  },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "quickfix",
+    "quick fix",
+    "code actions",
+    "search",
+    "filter",
+    "refactor",
+    "code fix"
+  ],
+  "activationEvents": [
+    "onCommand:quickfix-search.searchQuickFix"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "quickfix-search.searchQuickFix",
+        "title": "Quick Fix with Search"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "quickfix-search.searchQuickFix",
+        "key": "ctrl+.",
+        "mac": "cmd+.",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.59.0",
+    "@typescript-eslint/parser": "^5.59.0",
+    "eslint": "^8.41.0",
+    "typescript": "^5.0.4"
+  }
+}
